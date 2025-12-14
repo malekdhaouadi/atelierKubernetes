@@ -28,7 +28,13 @@
     </scm>
     <properties>
         <java.version>17</java.version>
+
+        <sonar.host.url>http://192.168.49.2:32000</sonar.host.url>
+        <sonar.java.binaries>target/classes</sonar.java.binaries>
+        <sonar.java.libraries>target/**/*.jar</sonar.java.libraries>
+        <sonar.java.test.binaries>target/test-classes</sonar.java.test.binaries>
     </properties>
+
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>
