@@ -1,30 +1,27 @@
 global:
   scrape_interval: 15s
-  evaluation_interval: 15s
 
 scrape_configs:
-  # Prometheus lui-même
-  - job_name: 'prometheus'
-    static_configs:
-      - targets: ['localhost:9090']
-
-  # Spring Boot Application
-  - job_name: 'spring-boot'
-    metrics_path: '/actuator/prometheus'
-    static_configs:
-      - targets: ['host.docker.internal:8080']
-        labels:
-          application: 'student-management'
-
-  # Jenkins
   - job_name: 'jenkins'
     metrics_path: '/prometheus'
     static_configs:
-      - targets: ['host.docker.internal:8080']
+      - targets: ['172.25.0.223:8080']  # <-- Ton IP WSL ici
         labels:
-          application: 'jenkins'
+          service: 'jenkins'
 
-  # Node Exporter (métriques système)
+  - job_name: 'spring-boot'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['172.25.0.223:8081']  # <-- Ton IP WSL ici
+        labels:
+          service: 'student-app'
+
   - job_name: 'node'
     static_configs:
-      - targets: ['host.docker.internal:9100']
+      - targets: ['172.25.0.223:9100']  # <-- Optionnel: node exporter
+        labels:
+          service: 'wsl-node'
+
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
